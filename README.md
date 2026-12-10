@@ -43,16 +43,21 @@ Please refer to the original dataset source for its licensing and usage terms.
 ```text
 GandhiGPT/
 ├── checkpoints/
+│   ├── README.md
 │   └── gandhi_gpt_checkpoint.pth
 ├── data/
+│   └── README.md
+├── .gitignore
+├── LICENSE
+├── README.md
 ├── app.py
+├── favicon.svg
 ├── gandhi_generate.py
 ├── gandhi_gpt.ipynb
 ├── index.html
-├── script.js
-├── style.css
 ├── requirements.txt
-└── README.md
+├── script.js
+└── style.css
 ```
 
 ## Run Locally
@@ -70,13 +75,35 @@ cd GandhiGPT
 pip install -r requirements.txt
 ```
 
-### 3. Run the application
+### 3. Start the API
 
 ```bash
 python app.py
 ```
 
-Open the local address shown in your terminal.
+This starts the backend only. It serves a JSON API (not the website) at `http://localhost:10000` by default. To use a different port, set the `PORT` environment variable (e.g. `PORT=5000 python app.py`).
+
+To check that the model loaded, open `http://localhost:10000/health` in your browser. It should show `"model_loaded": true`.
+
+### 4. Serve the frontend
+
+In a **second terminal**, from the project folder, run:
+
+```bash
+python -m http.server 8000
+```
+
+Then open `http://localhost:8000` in your browser. Use port `8000`, because the API only allows requests from `http://localhost:8000` and `http://127.0.0.1:8000` (see the CORS list in `app.py`).
+
+### 5. Connect the frontend to your local API
+
+By default, `script.js` sends requests to the hosted Render API. To use your local server instead, change `API_URL` at the top of `script.js`:
+
+```js
+const API_URL = 'http://localhost:10000';
+```
+
+If you started the API on another port, use that port here. Reload the page and click **Generate** to test it. Please don't commit this change; switch `API_URL` back to the hosted URL before opening a pull request.
 
 ## Contributing
 
